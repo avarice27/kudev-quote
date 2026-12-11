@@ -1,0 +1,33 @@
+{
+  "name": "kudevquote",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0 <25"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "start": "node .output/server/index.mjs",
+    "typecheck": "nuxt typecheck",
+    "migrate": "node --no-warnings=ExperimentalWarning --experimental-strip-types --env-file-if-exists=.env scripts/migrate.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test tests/*.test.mjs",
+    "check": "npm test && npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.90.0",
+    "better-auth": "^1.7.30",
+    "nuxt": "^4.7.1",
+    "pg": "^8.23.1",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.4.1"
+  }
+}

@@ -1,0 +1,10 @@
+# Vercel + Neon deployment
+
+1. Create a private Git repository for KudevQuote in an account the owner controls. Push only this repository and its lockfile. Deploy from that repo (Nuxt framework auto-detection). Set Node 22. For a monetized product use an approved commercial plan; Vercel Hobby is non-commercial ([plans](https://vercel.com/pricing)). Do not authorize paid plans yourself.
+2. Provision a dedicated Neon project or other PostgreSQL 17 service. Choose a nearby region and configure TLS. Use a pooled URL for the app and a direct TLS URL for migrations from a trusted terminal. Use distinct preview and production databases; never reuse live data in QA.
+3. Set the environment variables from .env.example using the host's secret settings. BETTER_AUTH_URL is the final HTTPS production origin, without a trailing slash. BETTER_AUTH_SECRET is a generated random 32-byte value; do not paste it into chat. To enable public signup, verify a sender domain in Resend and set MAIL_FROM, RESEND_API_KEY, and ALLOW_SIGNUP=true. With ALLOW_SIGNUP=false existing accounts can sign in; without a sender, production won't open signup.
+4. Run npm run migrate against the intended database before serving traffic. Redeploy after setting the production origin. If Vercel deployment protection is on, disable protection on the production hostname or external client links won't work.
+5. Check /api/health; create a test studio account, verify the email, create a quote, use a private browser to approve, then create a change order. Confirm a second account can't see the first account's records. Withdraw sample pending review links. Review logs for errors, never secrets.
+6. Before selling: configure verified DNS/email, backup and test restore, budget alerts, privacy notice/retention, login and review endpoint throttling, observability, and a billing/terms decision. Keep the experimental Scopeletter site separate.
+
+For other hosts, build with npm run build and run npm start with the same env vars. For a rollback restore the previous app deployment first; assess schema compatibility before altering the database.
